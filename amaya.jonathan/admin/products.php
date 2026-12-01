@@ -2,8 +2,6 @@
 
 require_once __DIR__ . '/../../php/auth.php';
 
-sopheaRequireAdmin();
-
 require_once __DIR__ . '/../../php/functions.php';
 
 function escape($value) {
@@ -513,27 +511,6 @@ $csrfToken = sopheaCsrfToken();
             <a href="products.php#product-form">
                 Add New Product
             </a>
-
-            <form
-                class="logout-form"
-                method="POST"
-                action="logout.php"
-            >
-
-                <input
-                    type="hidden"
-                    name="csrf_token"
-                    value="<?= escape($csrfToken) ?>"
-                >
-
-                <button
-                    type="submit"
-                    class="logout-button"
-                >
-                    Sign Out
-                </button>
-
-            </form>
 
         </nav>
 
