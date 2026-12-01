@@ -56,10 +56,6 @@ $featuredProducts = [
 
             <div class="sophea-home-hero-content">
 
-                <p class="sophea-home-label">
-                    SOPHEA
-                </p>
-
                 <h1>
                     The Art of Stillness
                 </h1>

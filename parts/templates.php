@@ -35,9 +35,9 @@ function productListTemplate($product) {
     );
 
     $comingSoonNames = [
-    'noir',
-    'lumen',
-    'serein'
+        'noir',
+        'lumen',
+        'serein'
     ];
 
     $normalizedName = strtolower(trim(

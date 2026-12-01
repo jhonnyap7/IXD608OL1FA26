@@ -1,15 +1,6 @@
 <?php
 
-// =============================================
-// SOPHEA — INDIVIDUAL PRODUCT PAGE
-// Product Gallery + Packaging + Add to Bag
-// =============================================
-
 require_once __DIR__ . '/php/functions.php';
-
-// =============================================
-// GET PRODUCT FROM DATABASE
-// =============================================
 
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 
@@ -57,10 +48,6 @@ if ($id && $id > 0) {
     }
 }
 
-// =============================================
-// ESCAPE OUTPUT
-// =============================================
-
 function escapeProduct($value) {
 
     return htmlspecialchars(
@@ -70,41 +57,23 @@ function escapeProduct($value) {
     );
 }
 
-// =============================================
-// EXISTING SOPHEA MAIN PRODUCT IMAGES
-// =============================================
-
 $productImages = [
 
     'current'  => 'img/store/sophea-current.png',
-
     'obsidian' => 'img/store/sophea-obsidian.png',
-
     'dune'     => 'img/store/sophea-dune.jpg',
-
     'verdant'  => 'img/store/sophea-verdant.jpg',
-
     'still'    => 'img/store/sophea-still.jpg',
-
     'vapor'    => 'img/store/sophea-vapor.jpg'
 
 ];
-
-// =============================================
-// ADDITIONAL PRODUCT GALLERY IMAGES
-// =============================================
-
-// All additional images belong in:
-// IXD608OL1FA26/img/store/
 
 $productGalleryImages = [
 
     'obsidian' => [
 
         'img/store/product_obsidian .png',
-
         'img/store/sophea-obsidian_2.jpg',
-
         'img/store/sophea-obsidian_3.jpg'
 
     ],
@@ -118,9 +87,7 @@ $productGalleryImages = [
     'verdant' => [
 
         'img/store/product_verdant.jpg',
-
         'img/store/sophea-verdant_2.jpg',
-
         'img/store/sophea-verdant_3.jpg'
 
     ],
@@ -128,7 +95,6 @@ $productGalleryImages = [
     'vapor' => [
 
         'img/store/product_vapor.jpg',
-
         'img/store/sophea-vapor_2.jpg'
 
     ],
@@ -147,10 +113,6 @@ $productGalleryImages = [
 
 ];
 
-// =============================================
-// PREPARE PRODUCT GALLERY
-// =============================================
-
 $image = 'img/store/sophea-candles.png';
 
 $galleryImages = [];
@@ -167,8 +129,6 @@ if ($product) {
         $productName
     );
 
-    // Preserve SOPHEA's original main product image.
-
     $image = $productImages[$productName]
         ?? (
             !empty($product['image'])
@@ -176,11 +136,7 @@ if ($product) {
                 : $image
         );
 
-    // Main photograph is always first.
-
     $galleryImages[] = $image;
-
-    // Add the new photographs for this candle.
 
     if (isset($productGalleryImages[$productName])) {
 
@@ -215,10 +171,6 @@ if ($product) {
 
     <style>
 
-        /* =====================================
-           SOPHEA — PRODUCT GALLERY
-        ===================================== */
-
         .sophea-product-gallery {
             min-width: 0;
         }
@@ -229,21 +181,12 @@ if ($product) {
             height: auto;
         }
 
-        /* =====================================
-           GALLERY THUMBNAILS
-        ===================================== */
-
         .sophea-gallery-thumbnails {
 
             display: grid;
-
-            grid-template-columns:
-                repeat(4, minmax(0, 1fr));
-
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 12px;
-
             margin-top: 16px;
-
             width: 100%;
 
         }
@@ -251,21 +194,13 @@ if ($product) {
         .sophea-gallery-thumbnail {
 
             display: block;
-
             width: 100%;
-
             padding: 0;
-
             margin: 0;
-
             border: 1px solid transparent;
-
             border-radius: 0;
-
             background: transparent;
-
             cursor: pointer;
-
             overflow: hidden;
 
             transition:
@@ -277,67 +212,42 @@ if ($product) {
         .sophea-gallery-thumbnail img {
 
             display: block;
-
             width: 100%;
-
             aspect-ratio: 1 / 1;
-
             object-fit: cover;
-
             transition: opacity 0.2s ease;
 
         }
 
         .sophea-gallery-thumbnail:hover img {
-
             opacity: 0.75;
-
         }
 
         .sophea-gallery-thumbnail.is-active {
-
             border-color: #24211D;
-
         }
 
         .sophea-gallery-thumbnail:focus-visible {
-
             outline: 2px solid #78604C;
-
             outline-offset: 3px;
-
         }
 
-        /* =====================================
-           PRODUCT PURCHASE SECTION
-        ===================================== */
-
         .sophea-product-information .sophea-product-size {
-
             margin-bottom: 0;
-
         }
 
         .sophea-purchase-section {
-
             margin-top: 26px;
-
         }
 
         .sophea-purchase-label {
 
             display: block;
-
             font-size: 14px;
-
             font-weight: 400;
-
             color: #24211D;
-
             margin-bottom: 12px;
-
             letter-spacing: 0;
-
             text-transform: none;
 
         }
@@ -345,29 +255,17 @@ if ($product) {
         .sophea-packaging-select {
 
             display: block;
-
             width: 100%;
-
             max-width: 360px;
-
             min-height: 48px;
-
             padding: 12px 16px;
-
             border: 1px solid #C9C1B7;
-
             border-radius: 0;
-
             background-color: #F4EFE7;
-
             color: #24211D;
-
             font-family: inherit;
-
             font-size: 14px;
-
             cursor: pointer;
-
             box-sizing: border-box;
 
         }
@@ -375,7 +273,6 @@ if ($product) {
         .sophea-packaging-select:focus {
 
             outline: 1px solid #78604C;
-
             outline-offset: 2px;
 
         }
@@ -383,11 +280,8 @@ if ($product) {
         .sophea-packaging-description {
 
             font-size: 12px;
-
             color: #78604C;
-
             margin: 10px 0 0;
-
             line-height: 1.6;
 
         }
@@ -395,72 +289,66 @@ if ($product) {
         .sophea-purchase-button {
 
             display: inline-block;
-
             margin-top: 24px;
-
             min-width: 190px;
-
             padding: 16px 28px;
-
             background: #24211D;
-
             color: #FFFFFF;
-
             border: none;
-
             border-radius: 0;
-
             font-family: inherit;
-
             font-size: 12px;
-
             letter-spacing: 1.5px;
-
             text-transform: uppercase;
-
             cursor: pointer;
 
         }
 
         .sophea-purchase-button:hover {
-
             background: #78604C;
-
         }
 
         .sophea-purchase-back {
 
             display: inline-block;
-
             margin-top: 28px;
 
         }
 
         .sophea-product-information .sophea-product-price {
-
             transition: color 0.2s ease;
-
         }
-
-        /* =====================================
-           RESPONSIVE GALLERY
-        ===================================== */
 
         @media (max-width: 768px) {
 
             .sophea-gallery-thumbnails {
 
                 gap: 8px;
-
                 margin-top: 12px;
 
             }
 
             .sophea-packaging-select {
-
                 max-width: 100%;
-
             }
+
+        }
+
+        .sophea-recommendations {
+
+            margin-top: 90px;
+            padding-top: 45px;
+            border-top: 1px solid #DEDAD4;
+
+        }
+
+        .sophea-recommendations h2 {
+
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 34px;
+            font-weight: 400;
+            text-align: center;
+            margin: 0 0 35px;
 
         }
 
@@ -489,13 +377,7 @@ if ($product) {
 
         <div class="sophea-product-detail">
 
-            <!-- =====================================
-                 PRODUCT IMAGE GALLERY
-            ===================================== -->
-
             <div class="sophea-product-gallery">
-
-                <!-- MAIN PRODUCT IMAGE -->
 
                 <img
                     id="sophea-gallery-main"
@@ -503,8 +385,6 @@ if ($product) {
                     alt="<?= escapeProduct($product['name']) ?> candle"
                     class="sophea-main-product-image"
                 >
-
-                <!-- CLICKABLE IMAGE THUMBNAILS -->
 
                 <?php if (count($galleryImages) > 1): ?>
 
@@ -541,10 +421,6 @@ if ($product) {
 
             </div>
 
-            <!-- =====================================
-                 PRODUCT INFORMATION
-            ===================================== -->
-
             <div class="sophea-product-information">
 
                 <p class="sophea-product-description">
@@ -558,8 +434,6 @@ if ($product) {
                 <p class="sophea-product-description">
                     <?= escapeProduct($product['scent']) ?>
                 </p>
-
-                <!-- DYNAMIC PRODUCT PRICE -->
 
                 <h2
                     class="sophea-product-price"
@@ -576,10 +450,6 @@ if ($product) {
                     Size:
                     <?= escapeProduct($product['size']) ?>
                 </p>
-
-                <!-- =====================================
-                     PRODUCT PURCHASE OPTIONS
-                ===================================== -->
 
                 <form
                     action="cart.php"
@@ -671,18 +541,100 @@ if ($product) {
 
     <?php endif; ?>
 
+    <?php if ($product && !$databaseError): ?>
+
+        <section
+            class="sophea-recommendations"
+            aria-labelledby="sophea-recommendations-title"
+        >
+
+            <h2 id="sophea-recommendations-title">
+                You May Also Like
+            </h2>
+
+            <?= recommendedSimilar(
+                $product['category'],
+                (int) $product['id'],
+                3
+            ) ?>
+
+        </section>
+
+    <?php endif; ?>
+
 </main>
 
 <script>
 
 document.addEventListener('DOMContentLoaded', function () {
 
-    // =========================================
-    // PRODUCT IMAGE GALLERY
-    // =========================================
+    const mainImage =
+        document.getElementById('sophea-gallery-main');
 
-    const mainImage = document.getElementById(
-        'sophea-gallery-main'
-    );
+    const thumbnails =
+        document.querySelectorAll('.sophea-gallery-thumbnail');
 
-    const thumbnails = document
+    thumbnails.forEach(function (thumbnail) {
+
+        thumbnail.addEventListener('click', function () {
+
+            if (!mainImage) {
+                return;
+            }
+
+            mainImage.src = thumbnail.dataset.galleryImage;
+            mainImage.alt = thumbnail.dataset.galleryAlt;
+
+            thumbnails.forEach(function (item) {
+
+                item.classList.remove('is-active');
+                item.setAttribute('aria-pressed', 'false');
+
+            });
+
+            thumbnail.classList.add('is-active');
+            thumbnail.setAttribute('aria-pressed', 'true');
+
+        });
+
+    });
+
+    const packaging =
+        document.getElementById('packaging');
+
+    const price =
+        document.getElementById('sophea-product-price');
+
+    const packagingDescription =
+        document.getElementById('sophea-packaging-description');
+
+    if (packaging && price) {
+
+        const basePrice =
+            Number(packaging.dataset.basePrice);
+
+        packaging.addEventListener('change', function () {
+
+            const gift = packaging.value === 'gift';
+
+            price.textContent =
+                '$' + (basePrice + (gift ? 5 : 0)).toFixed(2);
+
+            if (packagingDescription) {
+
+                packagingDescription.textContent = gift
+                    ? 'Gift packaging adds $5.00.'
+                    : 'Signature SOPHEA packaging included.';
+
+            }
+
+        });
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
