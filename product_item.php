@@ -173,6 +173,7 @@ if ($product) {
 
         .sophea-product-gallery {
             min-width: 0;
+            position: relative;
         }
 
         .sophea-main-product-image {
@@ -188,6 +189,8 @@ if ($product) {
             gap: 12px;
             margin-top: 16px;
             width: 100%;
+            position: relative;
+            z-index: 2;
 
         }
 
@@ -202,6 +205,11 @@ if ($product) {
             background: transparent;
             cursor: pointer;
             overflow: hidden;
+            position: relative;
+            pointer-events: auto;
+            touch-action: manipulation;
+            -webkit-appearance: none;
+            appearance: none;
 
             transition:
                 border-color 0.2s ease,
@@ -216,6 +224,7 @@ if ($product) {
             aspect-ratio: 1 / 1;
             object-fit: cover;
             transition: opacity 0.2s ease;
+            pointer-events: none;
 
         }
 
@@ -566,73 +575,134 @@ if ($product) {
 
 <script>
 
-document.addEventListener('DOMContentLoaded', function () {
+/* SOPHEA — PRODUCT IMAGE GALLERY */
 
-    const mainImage =
-        document.getElementById('sophea-gallery-main');
+(function () {
 
-    const thumbnails =
-        document.querySelectorAll('.sophea-gallery-thumbnail');
+    const mainImage = document.getElementById(
+        'sophea-gallery-main'
+    );
 
-    thumbnails.forEach(function (thumbnail) {
+    const gallery = document.querySelector(
+        '.sophea-gallery-thumbnails'
+    );
 
-        thumbnail.addEventListener('click', function () {
+    if (!mainImage || !gallery) {
+        return;
+    }
 
-            if (!mainImage) {
-                return;
-            }
+    gallery.addEventListener('click', function (event) {
 
-            mainImage.src = thumbnail.dataset.galleryImage;
-            mainImage.alt = thumbnail.dataset.galleryAlt;
+        const thumbnail = event.target.closest(
+            '.sophea-gallery-thumbnail'
+        );
 
-            thumbnails.forEach(function (item) {
+        if (!thumbnail || !gallery.contains(thumbnail)) {
+            return;
+        }
 
-                item.classList.remove('is-active');
-                item.setAttribute('aria-pressed', 'false');
+        event.preventDefault();
 
-            });
+        const selectedImage = thumbnail.getAttribute(
+            'data-gallery-image'
+        );
 
-            thumbnail.classList.add('is-active');
-            thumbnail.setAttribute('aria-pressed', 'true');
+        const selectedAlt = thumbnail.getAttribute(
+            'data-gallery-alt'
+        );
+
+        if (!selectedImage) {
+            return;
+        }
+
+        mainImage.removeAttribute('srcset');
+        mainImage.removeAttribute('sizes');
+
+        mainImage.src = selectedImage;
+
+        if (selectedAlt) {
+            mainImage.alt = selectedAlt;
+        }
+
+        gallery.querySelectorAll(
+            '.sophea-gallery-thumbnail'
+        ).forEach(function (item) {
+
+            item.classList.remove('is-active');
+
+            item.setAttribute(
+                'aria-pressed',
+                'false'
+            );
 
         });
+
+        thumbnail.classList.add('is-active');
+
+        thumbnail.setAttribute(
+            'aria-pressed',
+            'true'
+        );
 
     });
 
-    const packaging =
-        document.getElementById('packaging');
+})();
 
-    const price =
-        document.getElementById('sophea-product-price');
 
-    const packagingDescription =
-        document.getElementById('sophea-packaging-description');
+/* SOPHEA — PACKAGING PRICE UPDATE */
 
-    if (packaging && price) {
+(function () {
 
-        const basePrice =
-            Number(packaging.dataset.basePrice);
+    const packaging = document.getElementById(
+        'packaging'
+    );
 
-        packaging.addEventListener('change', function () {
+    const price = document.getElementById(
+        'sophea-product-price'
+    );
 
-            const gift = packaging.value === 'gift';
+    const packagingDescription = document.getElementById(
+        'sophea-packaging-description'
+    );
 
-            price.textContent =
-                '$' + (basePrice + (gift ? 5 : 0)).toFixed(2);
+    if (!packaging || !price) {
+        return;
+    }
 
-            if (packagingDescription) {
+    const basePrice = Number(
+        packaging.getAttribute('data-base-price')
+    );
 
-                packagingDescription.textContent = gift
-                    ? 'Gift packaging adds $5.00.'
-                    : 'Signature SOPHEA packaging included.';
+    if (!Number.isFinite(basePrice)) {
+        return;
+    }
 
-            }
+    function updatePackagingPrice() {
 
-        });
+        const gift = packaging.value === 'gift';
+
+        const finalPrice = basePrice + (gift ? 5 : 0);
+
+        price.textContent = '$' + finalPrice.toFixed(2);
+
+        if (packagingDescription) {
+
+            packagingDescription.textContent = gift
+                ? 'Gift packaging adds $5.00.'
+                : 'Signature SOPHEA packaging included.';
+
+        }
 
     }
 
-});
+    packaging.addEventListener(
+        'change',
+        updatePackagingPrice
+    );
+
+    updatePackagingPrice();
+
+})();
 
 </script>
 

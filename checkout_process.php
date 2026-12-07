@@ -64,6 +64,36 @@ if (!$email) {
     exit;
 }
 
+// Validate shipping state.
+$state = strtoupper(trim($_POST['state']));
+
+$validStates = [
+    'AL', 'AK', 'AZ', 'AR', 'CA',
+    'CO', 'CT', 'DE', 'DC', 'FL',
+    'GA', 'HI', 'ID', 'IL', 'IN',
+    'IA', 'KS', 'KY', 'LA', 'ME',
+    'MD', 'MA', 'MI', 'MN', 'MS',
+    'MO', 'MT', 'NE', 'NV', 'NH',
+    'NJ', 'NM', 'NY', 'NC', 'ND',
+    'OH', 'OK', 'OR', 'PA', 'RI',
+    'SC', 'SD', 'TN', 'TX', 'UT',
+    'VT', 'VA', 'WA', 'WV', 'WI',
+    'WY'
+];
+
+if (!in_array($state, $validStates, true)) {
+    header('Location: checkout.php');
+    exit;
+}
+
+// Validate the five-digit ZIP code.
+$zip = trim($_POST['zip']);
+
+if (!preg_match('/^[0-9]{5}$/D', $zip)) {
+    header('Location: checkout.php');
+    exit;
+}
+
 // Verify cart products against the database.
 try {
 
@@ -93,11 +123,48 @@ try {
     exit('Unable to process the demonstration order.');
 }
 
+
+// SOPHEA — ORDER CALCULATIONS
+
+// Use integer cents to keep calculations consistent.
+$subtotalCents = (int) round($subtotal * 100);
+
+// Complimentary shipping on orders of $75 or more.
+$shippingCents = $subtotalCents >= 7500 ? 0 : 699;
+
+// Academic demonstration tax rule.
+// California base sales tax only.
+$taxRate = $state === 'CA' ? 0.0725 : 0;
+
+// Calculate estimated tax.
+$taxCents = (int) round(
+    $subtotalCents * $taxRate
+);
+
+// Calculate the final order total.
+$totalCents =
+    $subtotalCents +
+    $shippingCents +
+    $taxCents;
+
+// Convert cents back into dollar amounts.
+$subtotal = $subtotalCents / 100;
+$shipping = $shippingCents / 100;
+$tax = $taxCents / 100;
+$total = $totalCents / 100;
+
+
+// SOPHEA — ORDER CONFIRMATION
+
 // Store a minimal confirmation summary.
 // Do not store shipping details or payment information.
 $_SESSION['demo_order'] = [
     'items' => $cartProducts,
     'subtotal' => $subtotal,
+    'shipping' => $shipping,
+    'tax_rate' => $taxRate,
+    'tax' => $tax,
+    'total' => $total,
     'completed_at' => date('Y-m-d H:i:s')
 ];
 

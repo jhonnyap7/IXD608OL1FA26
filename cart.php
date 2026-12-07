@@ -203,10 +203,17 @@ function cartEscape($value) {
         }
 
         .sophea-cart-quantity input {
-            width: 55px;
-            padding: 8px;
+            width: 65px;
+            padding: 10px;
             border: 1px solid #DEDAD4;
             background: transparent;
+            color: #24211D;
+            font: inherit;
+        }
+
+        .sophea-cart-quantity input:focus {
+            outline: 1px solid #78604C;
+            border-color: #78604C;
         }
 
         .sophea-cart-small-button {
@@ -406,14 +413,21 @@ function cartEscape($value) {
                                     id="quantity-<?= cartEscape(str_replace(':', '-', $product['key'])) ?>"
                                     type="number"
                                     name="quantity"
-                                    min="0"
+                                    min="1"
                                     max="99"
+                                    step="1"
+                                    required
                                     value="<?= (int) $product['quantity'] ?>"
                                 >
 
-                                <button type="submit" class="sophea-cart-small-button">
-                                    UPDATE
-                                </button>
+                                <noscript>
+                                    <button
+                                        type="submit"
+                                        class="sophea-cart-small-button"
+                                    >
+                                        UPDATE
+                                    </button>
+                                </noscript>
 
                             </form>
 
@@ -483,6 +497,31 @@ function cartEscape($value) {
     <?php endif; ?>
 
 </main>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const quantityInputs = document.querySelectorAll(
+        '.sophea-cart-quantity input[name="quantity"]'
+    );
+
+    quantityInputs.forEach(function (input) {
+
+        input.addEventListener('change', function () {
+
+            if (!input.checkValidity()) {
+                input.reportValidity();
+                return;
+            }
+
+            input.form.requestSubmit();
+
+        });
+
+    });
+
+});
+</script>
 
 </body>
 </html>

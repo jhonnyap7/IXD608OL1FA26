@@ -1,34 +1,31 @@
-
-/* CSS RESET */
+/* CSS */
 
 *, *::after, *::before {
-	box-sizing:border-box;
+    box-sizing: border-box;
 }
 
 :root {
-    --color-neutral-light:#F4EFE7;
-    --color-neutral-medium:#D5C2AA;
-    --color-neutral-dark:#24211D;
+    --color-neutral-light: #F4EFE7;
+    --color-neutral-medium: #D5C2AA;
+    --color-neutral-dark: #24211D;
 
-    --color-black:#24211D;
-    --color-white:#F4EFE7;
-    --color-brown:#78604C;
+    --color-black: #24211D;
+    --color-white: #F4EFE7;
+    --color-brown: #78604C;
 
-	--header-height:3rem;
-	--spacing:1rem;
+    --header-height: 3rem;
+    --spacing: 1rem;
 
-
-	--font-serif: "Canela", "Adobe Garamond Pro", Georgia, serif;
-	--font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-serif: "Canela", "Adobe Garamond Pro", Georgia, serif;
+    --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
-
 body {
-	margin:0;
-	font-size:100%;
-	font-family:var(--font-sans);
+    margin: 0;
+    font-size: 100%;
+    font-family: var(--font-sans);
     background-color: var(--color-neutral-light);
-    padding-bottom: 4em; 
+    padding-bottom: 4em;
 }
 
 h1,
@@ -37,8 +34,9 @@ h3,
 h4,
 h5,
 h6 {
-	font-family: var(--font-serif);
+    font-family: var(--font-serif);
 }
+
 h1 {
     font-size: 2.5rem;
 }
@@ -63,34 +61,29 @@ h6 {
     font-size: 0.9rem;
 }
 
-
 a {
-	color:inherit;
-	font-weight:bold;
-	text-decoration:none;
+    color: inherit;
+    font-weight: bold;
+    text-decoration: none;
 }
+
 a:hover {
-	text-decoration: underline;
+    text-decoration: underline;
 }
 
 
+/* LAYOUT CLASSES */
 
+.container {
+    max-width: 1100px;
+    margin-right: auto;
+    margin-left: auto;
+}
 
-
- /* LAYOUT CLASSES */
-
- .container {
- 	max-width: 1100px;
- 	margin-right: auto;
- 	margin-left: auto;
- }
-
-
-
-.display-flex { display:flex; }
-.display-inline-flex { display:inline-flex; }
-.display-block { display:block; }
-.display-inline-block { display:inline-block; }
+.display-flex { display: flex; }
+.display-inline-flex { display: inline-flex; }
+.display-block { display: block; }
+.display-inline-block { display: inline-block; }
 
 .flex-stretch { flex: 1 1 auto; }
 .flex-none { flex: none; }
@@ -99,92 +92,87 @@ a:hover {
 .flex-justify-center { justify-content: center; }
 
 
-
-
-
-/* small classes */
+/* SMALL CLASSES */
 
 .media-image {
-	max-width:100%;
-	vertical-align: text-bottom;
+    max-width: 100%;
+    vertical-align: text-bottom;
 }
-
-
-
-
-
 
 
 /* COMPONENT CLASSES */
-.nav ul {
-	list-style-type:none;
-	margin-top: 0;
-	margin-bottom: 0;
-	padding-left: 0;
-}
 
+.nav ul {
+    list-style-type: none;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-left: 0;
+}
 
 .navbar {
-	background-color:var(--color-neutral-dark);
-	color:var(--color-white);
-	line-height:var(--header-height);
+    background-color: var(--color-neutral-dark);
+    color: var(--color-white);
+    line-height: var(--header-height);
 }
 
-	.navbar h1 {
-		font-size:1em;
-		margin:0;
-		font-family:var(--font-sans);
-	}
-	.navbar a {
-		padding:0 0.5em;
-	}
+.navbar h1 {
+    font-size: 1em;
+    margin: 0;
+    font-family: var(--font-sans);
+}
+
+.navbar a {
+    padding: 0 0.5em;
+}
+
 
 /* CARD */
 
 .card {
-	background-color:var(--color-white);
-	margin-top:2em;
-	margin-bottom:2em;
-	padding:2em;
+    background-color: var(--color-white);
+    margin-top: 2em;
+    margin-bottom: 2em;
+    padding: 2em;
+    overflow: hidden;
+    position: relative;
+}
 
-	overflow:hidden;
-	position:relative;
-	}
-	.card.soft {
+.card.soft {
     border-radius: 2px;
     box-shadow: none;
     border: 1px solid #DED6CC;
-    }	
-	.card.hard {
-		border-radius:0.2em;
-		border:2px solid var(--color-neutral-medium);
-	}
+}
 
+.card.hard {
+    border-radius: 0.2em;
+    border: 2px solid var(--color-neutral-medium);
+}
 
-	.card.dark {
+.card.dark {
     background-color: var(--color-neutral-dark);
     color: var(--color-neutral-light);
-	}
+}
 
-	.card.medium {
+.card.medium {
     background-color: var(--color-neutral-medium);
-	}
+}
 
-	.card.flat {
+.card.flat {
     padding: 0;
-	}
+}
 
 
-
+/* VIEW WINDOW */
 
 .view-window {
-	height:80vh;
-	position:relative;
-	overflow:hidden;
-	background-size:cover;
-	background-position:center;
-	background-attachment:fixed;
+    height: 80vh;
+    position: relative;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
 }
+
 
 /* SOPHEA COLOR PALETTE */
 
@@ -210,6 +198,7 @@ a:hover {
     background-color: var(--color-brown);
     color: var(--color-white);
 }
+
 
 /* NAVIGATION STYLES */
 
@@ -238,7 +227,8 @@ a:hover {
     text-align: center;
 }
 
-/* SOPHEA Style Guide Introduction */
+
+/* SOPHEA STYLE GUIDE INTRODUCTION */
 
 .brand-intro {
     max-width: 960px;
@@ -275,6 +265,7 @@ a:hover {
     font-weight: 500;
 }
 
+
 /* SOPHEA COLOR PALETTE */
 
 .color-swatch {
@@ -306,12 +297,14 @@ a:hover {
 }
 
 /* Primary */
+
 .color-black {
     background-color: #24211D;
     color: #F4EFE7;
 }
 
 /* Background */
+
 .color-cream {
     background-color: #F4EFE7;
     color: #24211D;
@@ -319,10 +312,12 @@ a:hover {
 }
 
 /* Accent */
+
 .color-brown {
     background-color: #78604C;
     color: #F4EFE7;
 }
+
 
 /* SOPHEA CARD COMPONENTS */
 
@@ -367,6 +362,7 @@ a:hover {
 #cards .card.medium {
     background-color: #D5C2AA;
 }
+
 
 /* SOPHEA VIEW WINDOW */
 
@@ -415,7 +411,6 @@ a:hover {
 }
 
 
-
 /* FORMS */
 
 .form-input {
@@ -433,7 +428,6 @@ a:hover {
 
 .form-input:focus {
     border-bottom-color: #000000;
-
 }
 
 .form-label {
@@ -455,7 +449,6 @@ button {
     padding: 0.2em 0.6em;
 }
 
-
 .form-button {
     display: inline-block;
     background-color: #D5C2AA;
@@ -467,7 +460,7 @@ button {
     width: 100%;
     outline: 0;
     border-radius: 0.2em;
-    cursor:pointer;
+    cursor: pointer;
     text-align: center;
     font-weight: normal;
     font-size: 1em;
@@ -477,11 +470,11 @@ button {
     text-decoration: none;
 }
 
-
 .form-button:active {
     background-color: #000000;
     color: #FFFFFF;
 }
+
 
 /* HOTDOG */
 
@@ -496,6 +489,7 @@ button {
     font: inherit;
     outline: 0;
 }
+
 .hotdog-dark {
     background-color: #000000;
     color: #FFFFFF;
@@ -514,6 +508,7 @@ button {
     color: #3A352F;
 }
 
+
 /* CHECKBOXES */
 
 .checkbox {
@@ -530,6 +525,7 @@ button {
     accent-color: #000000;
     cursor: pointer;
 }
+
 
 /* FORM VARIATIONS */
 
@@ -627,7 +623,9 @@ button {
     height: 220px;
     object-fit: cover;
 }
-/* SOPHEA — Separate Form Variation cards */
+
+
+/* SOPHEA — SEPARATE FORM VARIATION CARDS */
 
 #forms > .card.soft {
     background-color: transparent;
@@ -635,7 +633,8 @@ button {
     padding: 0;
 }
 
-/* SOPHEA — Cream background for Inputs and Buttons only */
+
+/* SOPHEA — CREAM BACKGROUND FOR INPUTS AND BUTTONS ONLY */
 
 #forms > .card.soft:first-of-type {
     background-color: #F4EFE7;
@@ -643,10 +642,449 @@ button {
     padding: 32px;
 }
 
-/* SOPHEA — Consistent borders throughout the style guide */
+
+/* SOPHEA — CONSISTENT BORDERS THROUGHOUT STYLE GUIDE */
 
 .card,
 .color-swatch,
 .form-hero {
     border: 1px solid #DED6CC;
+}
+
+
+/* SOPHEA STYLE GUIDE — TABLE OF CONTENTS */
+
+#tableofcontents .nav > ul > li {
+    margin-bottom: 12px;
+}
+
+#tableofcontents .nav > ul > li > a {
+    font-weight: 600;
+}
+
+#tableofcontents .nav ul ul {
+    margin-top: 6px;
+    margin-left: 20px;
+    padding-left: 12px;
+    border-left: none;
+}
+
+#tableofcontents .nav ul ul a {
+    font-size: 0.9em;
+    font-weight: 400;
+    color: #78604C;
+}
+
+
+/* SOPHEA — MOBILE COLOR SWATCHES */
+
+@media (max-width: 600px) {
+
+    .color-swatch {
+        min-height: 140px;
+        padding: 20px;
+        margin-top: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+}
+
+
+/* SOPHEA — DESKTOP COLOR SWATCH REFINEMENT */
+
+@media (min-width: 601px) {
+
+    .color-swatch {
+        min-height: 180px;
+        padding: 28px;
+        justify-content: center;
+        align-items: flex-start;
+    }
+
+    .color-swatch strong {
+        font-size: 16px;
+        letter-spacing: 0.12em;
+    }
+
+    .color-swatch span {
+        font-size: 14px;
+    }
+
+    .color-swatch small {
+        font-size: 12px;
+    }
+
+}
+
+
+/* =========================================================
+   SOPHEA — IPHONE SE / NARROW PHONE REFINEMENTS
+   Applies only to viewports 400px wide or smaller.
+   Desktop and larger phones retain their existing styles.
+   ========================================================= */
+
+@media (max-width: 400px) {
+
+    /* NAVIGATION — KEEP LINKS ON ONE ROW */
+
+    .navbar {
+        line-height: 1.3;
+    }
+
+    .navbar > .container,
+    .navbar .container.display-flex {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 12px 14px;
+    }
+
+    .navbar h1 {
+        font-size: 13px;
+        line-height: 1.3;
+        white-space: nowrap;
+    }
+
+    .navbar a {
+        padding: 0;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    .navbar .nav ul,
+    .navbar .nav-flex ul {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 8px;
+    }
+
+
+    /* INTRODUCTION — RESPONSIVE TITLE */
+
+    .brand-intro {
+        padding: 56px 18px 44px;
+    }
+
+    .brand-intro h1 {
+        font-size: clamp(40px, 12vw, 46px);
+        line-height: 1.08;
+        overflow-wrap: normal;
+    }
+
+    .brand-tagline {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+
+    /* VIEW WINDOW — SEPARATE PHOTO AND INFORMATION */
+
+    .view-window {
+        display: block;
+        position: relative;
+        height: auto;
+        min-height: 0;
+        padding: 285px 0 0;
+        overflow: visible;
+        background-size: 0 0;
+        background-repeat: no-repeat;
+        background-attachment: scroll;
+        background-color: transparent;
+    }
+
+    .view-window::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 285px;
+        background-image: inherit;
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+
+    .view-window-content {
+        position: relative;
+        z-index: 1;
+        max-width: none;
+        width: 100%;
+        padding: 22px 20px 24px;
+        background: #24211D;
+    }
+
+    .view-window-content small {
+        margin-bottom: 8px;
+    }
+
+    .view-window-content h2 {
+        font-size: 30px;
+    }
+
+    .view-window-content p {
+        margin-bottom: 14px;
+    }
+
+
+    /* FIGURE GRID — SINGLE COLUMN ON SMALL PHONES */
+
+    .figure-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .grid-figure img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+    }
+
+    .grid-figure figcaption {
+        padding: 10px 0 0;
+    }
+
+}
+
+/* =========================================================
+   SOPHEA — FLEX SYSTEM MOBILE REFINEMENT
+   Fixes Flex and Flex Stretch on narrow phones.
+   Does not affect desktop or larger mobile screens.
+   ========================================================= */
+
+@media (max-width: 400px) {
+
+    /* FLEX SYSTEM — CONTAIN CONTENT */
+
+    #flexsystem {
+        min-width: 0;
+    }
+
+    #flexsystem > .card {
+        padding: 20px;
+        overflow: hidden;
+    }
+
+    #flexsystem > .card > h3 {
+        margin-top: 0;
+        margin-bottom: 20px;
+        font-size: 26px;
+    }
+
+
+    /* FLEX — STACK CANDLE NAMES VERTICALLY */
+
+    #flexsystem > .card > .display-flex {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-width: 0;
+        width: 100%;
+    }
+
+    #flexsystem > .card > .display-flex > .card {
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 18px 14px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        text-align: center;
+        font-size: 14px;
+        line-height: 1.5;
+
+        overflow-wrap: break-word;
+    }
+
+
+    /* FLEX STRETCH — KEEP TEXT READABLE */
+
+    #flexsystem .flex-stretch {
+        flex: 1 1 auto;
+        min-width: 0;
+        text-align: center;
+    }
+
+
+    /* FLEX CENTER — PRESERVE CENTERED EXAMPLE */
+
+    #flexsystem .flex-align-center.flex-justify-center {
+        align-items: center;
+        justify-content: center;
+    }
+
+}
+
+
+/* =========================================================
+   SOPHEA — MOBILE NAVIGATION EXAMPLES
+   Fixes Flex Navigation and Stretch Navigation
+   on narrow screens without affecting desktop.
+   ========================================================= */
+
+@media (max-width: 400px) {
+
+    /* Keep navigation examples inside their cards */
+
+    #navigations .card {
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    /* FLEX NAVIGATION */
+
+    #navigations .nav-flex ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 16px 24px;
+        padding: 0;
+        margin: 0;
+    }
+
+    #navigations .nav-flex li {
+        flex: 0 0 calc(50% - 12px);
+        min-width: 0;
+    }
+
+    #navigations .nav-flex a {
+        display: block;
+        font-size: 13px;
+        line-height: 1.5;
+        white-space: normal;
+        overflow-wrap: break-word;
+    }
+
+    /* STRETCH NAVIGATION */
+
+    #navigations .nav-stretch ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px 12px;
+        padding: 0;
+        margin: 0;
+    }
+
+    #navigations .nav-stretch li {
+        flex: 1 1 calc(50% - 6px);
+        min-width: 0;
+        text-align: center;
+    }
+
+    #navigations .nav-stretch a {
+        display: block;
+        font-size: 13px;
+        line-height: 1.5;
+        white-space: normal;
+        overflow-wrap: break-word;
+    }
+
+}
+
+
+/* =========================================================
+   SOPHEA — MOBILE REFINEMENTS
+   iPhone SE and iPhone Pro Max
+   Applies to screens 480px and smaller.
+   ========================================================= */
+
+@media (min-width: 401px) and (max-width: 480px) {
+
+    /* VIEW WINDOW */
+
+    .view-window {
+        display: block;
+        position: relative;
+        height: auto;
+        min-height: 0;
+        padding: 340px 0 0;
+        overflow: visible;
+        background-size: 0 0;
+        background-repeat: no-repeat;
+        background-attachment: scroll;
+        background-color: transparent;
+    }
+
+    .view-window::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 340px;
+        background-image: inherit;
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+
+    .view-window-content {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: none;
+        padding: 24px;
+        background: #24211D;
+    }
+
+    .view-window-content h2 {
+        font-size: 32px;
+    }
+
+
+    /* FLEX SYSTEM */
+
+    #flexsystem > .card {
+        padding: 22px;
+        overflow: hidden;
+    }
+
+    #flexsystem > .card > .display-flex {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    #flexsystem > .card > .display-flex > .card {
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 20px 16px;
+        text-align: center;
+        overflow-wrap: break-word;
+    }
+
+    #flexsystem .flex-stretch {
+        min-width: 0;
+    }
+
+
+    /* FIGURE GRID */
+
+    .figure-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .grid-figure img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+    }
+
+    .grid-figure figcaption {
+        padding: 10px 0 0;
+    }
+
 }
